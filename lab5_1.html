@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 1</h1>
+    <p>Підрахувати кількість букв 'C' та 'D' окремо та замінити кожну пару символів 'RU' на символ 's'.</p>
+    
+    <div>
+        <label for="inputText1">Введіть текст:</label><br>
+        <textarea id="inputText1" rows="4" cols="50">CRUD operations: CREATE, READ, UPDATE, DELETE</textarea><br>
+        <button onclick="processText1()">Обробити текст</button>
+    </div>
+    
+    <div id="result1"></div>
+
+    <script>
+        function processText1() {
+            const inputText = document.getElementById('inputText1').value;
+            
+            // Підрахунок кількості букв 'C' та 'D'
+            const countC = (inputText.match(/C/gi) || []).length;
+            const countD = (inputText.match(/D/gi) || []).length;
+            
+            // Заміна кожної пари символів 'RU' на символ 's'
+            const modifiedText = inputText.replace(/RU/gi, 's');
+            
+            // Виведення результатів
+            document.getElementById('result1').innerHTML = `
+                <p><strong>Оригінальний текст:</strong> ${inputText}</p>
+                <p><strong>Кількість букв 'C':</strong> ${countC}</p>
+                <p><strong>Кількість букв 'D':</strong> ${countD}</p>
+                <p><strong>Текст після заміни 'RU' на 's':</strong> ${modifiedText}</p>
+            `;
+        }
+        
+        // Автоматичне виконання при завантаженні
+        window.onload = processText1;
+    </script>
+</body>
+</html>

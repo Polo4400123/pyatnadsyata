@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 4 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 4</h1>
+    <p>Проста програма шифрування: перемішування букв у словах (крім першої та останньої).</p>
+    
+    <div>
+        <label for="inputText4">Введіть текст для шифрування:</label><br>
+        <textarea id="inputText4" rows="4" cols="50">Привіт світ програмування JavaScript</textarea><br>
+        <button onclick="encryptText4()">Зашифрувати</button>
+    </div>
+    
+    <div id="result4"></div>
+
+    <script>
+        function encryptText4() {
+            const inputText = document.getElementById('inputText4').value;
+            
+            // Функція для перемішування букв у словах (крім першої та останньої)
+            function shuffleWordLetters(text) {
+                // Розбиваємо текст на слова та роздільники
+                const words = text.split(/([^\p{L}]+)/u);
+                
+                // Обробляємо кожне слово
+                const processedWords = words.map(word => {
+                    // Якщо це не слово (роздільник), повертаємо як є
+                    if (!word.match(/^\p{L}+$/u)) {
+                        return word;
+                    }
+                    
+                    // Якщо слово закоротке для перемішування
+                    if (word.length <= 3) {
+                        return word;
+                    }
+                    
+                    // Беремо першу та останню літери
+                    const first = word[0];
+                    const last = word[word.length - 1];
+                    const middle = word.slice(1, -1);
+                    
+                    // Перемішуємо середні літери
+                    const middleArray = middle.split('');
+                    for (let i = middleArray.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [middleArray[i], middleArray[j]] = [middleArray[j], middleArray[i]];
+                    }
+                    
+                    return first + middleArray.join('') + last;
+                });
+                
+                return processedWords.join('');
+            }
+            
+            // Застосовуємо шифрування
+            const encryptedText = shuffleWordLetters(inputText);
+            
+            // Виведення результатів
+            document.getElementById('result4').innerHTML = `
+                <p><strong>Оригінальний текст:</strong> ${inputText}</p>
+                <p><strong>Зашифрований текст:</strong> ${encryptedText}</p>
+            `;
+        }
+        
+        // Автоматичне виконання при завантаженні
+        window.onload = encryptText4;
+    </script>
+</body>
+</html>

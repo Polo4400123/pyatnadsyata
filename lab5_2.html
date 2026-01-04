@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 2</h1>
+    <p>Перед першою літерою кожного слова вставити символ '1'. Визначити кількість слів, в яких немає жодної однієї літери 'г'.</p>
+    
+    <div>
+        <label for="inputText2">Введіть текст:</label><br>
+        <textarea id="inputText2" rows="4" cols="50">голова гарний дерево мова програмування</textarea><br>
+        <button onclick="processText2()">Обробити текст</button>
+    </div>
+    
+    <div id="result2"></div>
+
+    <script>
+        function processText2() {
+            const inputText = document.getElementById('inputText2').value;
+            
+            // Вставка символу '1' перед першою літерою кожного слова
+            // Використовуємо Unicode властивості для підтримки кирилиці
+            const modifiedText = inputText.replace(/(^|\s)(\p{L})/gu, '$11$2');
+            
+            // Розділення тексту на слова
+            const words = inputText.split(/[\s\.,!?;:]+/).filter(word => word.length > 0);
+            
+            // Підрахунок слів без літери 'г'
+            const wordsWithoutG = words.filter(word => !word.toLowerCase().includes('г'));
+            const countWordsWithoutG = wordsWithoutG.length;
+            
+            // Виведення результатів
+            document.getElementById('result2').innerHTML = `
+                <p><strong>Оригінальний текст:</strong> ${inputText}</p>
+                <p><strong>Текст після вставки '1':</strong> ${modifiedText}</p>
+                <p><strong>Кількість слів без літери 'г':</strong> ${countWordsWithoutG}</p>
+                <p><strong>Слова без літери 'г':</strong> ${wordsWithoutG.join(', ')}</p>
+            `;
+        }
+        
+        // Автоматичне виконання при завантаженні
+        window.onload = processText2;
+    </script>
+</body>
+</html>

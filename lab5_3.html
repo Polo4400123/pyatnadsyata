@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3 - Бранець Юрій ПП-26</title>
+</head>
+<body>
+    <h1>Завдання 3</h1>
+    <p>Проста програма шифрування: заміна кожної літери на наступну в алфавіті («я» переходить в «а»).</p>
+    
+    <div>
+        <label for="inputText3">Введіть текст для шифрування:</label><br>
+        <textarea id="inputText3" rows="4" cols="50">Привіт світ програмування</textarea><br>
+        <button onclick="encryptText3()">Зашифрувати</button>
+        <button onclick="decryptText3()">Розшифрувати</button>
+    </div>
+    
+    <div id="result3"></div>
+
+    <script>
+        function encryptText3() {
+            const inputText = document.getElementById('inputText3').value;
+            
+            // Функція для заміни кожної літери на наступну в алфавіті
+            function shiftLetters(text, direction = 1) {
+                const ukrainianAlphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
+                const shiftedAlphabet = 'бвгґдеєжзиіїйклмнопрстуфхцчшщьюяа';
+                
+                let result = '';
+                
+                for (let char of text) {
+                    const lowerChar = char.toLowerCase();
+                    let index = -1;
+                    
+                    if (direction === 1) {
+                        // Шифрування - наступна літера
+                        index = ukrainianAlphabet.indexOf(lowerChar);
+                        if (index !== -1) {
+                            const shiftedChar = shiftedAlphabet[index];
+                            result += (char === char.toUpperCase()) ? shiftedChar.toUpperCase() : shiftedChar;
+                        } else {
+                            result += char;
+                        }
+                    } else {
+                        // Розшифрування - попередня літера
+                        index = shiftedAlphabet.indexOf(lowerChar);
+                        if (index !== -1) {
+                            const originalChar = ukrainianAlphabet[index];
+                            result += (char === char.toUpperCase()) ? originalChar.toUpperCase() : originalChar;
+                        } else {
+                            result += char;
+                        }
+                    }
+                }
+                
+                return result;
+            }
+            
+            // Застосовуємо шифрування
+            const encryptedText = shiftLetters(inputText, 1);
+            
+            // Виведення результатів
+            document.getElementById('result3').innerHTML = `
+                <p><strong>Оригінальний текст:</strong> ${inputText}</p>
+                <p><strong>Зашифрований текст:</strong> ${encryptedText}</p>
+            `;
+        }
+        
+        function decryptText3() {
+            const inputText = document.getElementById('inputText3').value;
+            
+            // Функція для розшифрування (обернена операція)
+            function shiftLetters(text, direction = -1) {
+                const ukrainianAlphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
+                const shiftedAlphabet = 'бвгґдеєжзиіїйклмнопрстуфхцчшщьюяа';
+                
+                let result = '';
+                
+                for (let char of text) {
+                    const lowerChar = char.toLowerCase();
+                    let index = -1;
+                    
+                    if (direction === 1) {
+                        // Шифрування - наступна літера
+                        index = ukrainianAlphabet.indexOf(lowerChar);
+                        if (index !== -1) {
+                            const shiftedChar = shiftedAlphabet[index];
+                            result += (char === char.toUpperCase()) ? shiftedChar.toUpperCase() : shiftedChar;
+                        } else {
+                            result += char;
+                        }
+                    } else {
+                        // Розшифрування - попередня літера
+                        index = shiftedAlphabet.indexOf(lowerChar);
+                        if (index !== -1) {
+                            const originalChar = ukrainianAlphabet[index];
+                            result += (char === char.toUpperCase()) ? originalChar.toUpperCase() : originalChar;
+                        } else {
+                            result += char;
+                        }
+                    }
+                }
+                
+                return result;
+            }
+            
+            // Застосовуємо розшифрування
+            const decryptedText = shiftLetters(inputText, -1);
+            
+            // Виведення результатів
+            document.getElementById('result3').innerHTML = `
+                <p><strong>Зашифрований текст:</strong> ${inputText}</p>
+                <p><strong>Розшифрований текст:</strong> ${decryptedText}</p>
+            `;
+        }
+        
+        // Автоматичне виконання при завантаженні
+        window.onload = encryptText3;
+    </script>
+</body>
+</html>
